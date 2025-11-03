@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday Angel 🎂</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      font-family: "Poppins", sans-serif;
+      text-align: center;
+      position: relative;
+    }
+
+    .heart {
+      position: absolute;
+      bottom: -10px;
+      color: rgba(255, 255, 255, 0.8);
+      font-size: 24px;
+      animation: floatUp 6s linear infinite;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-100vh) scale(1.5);
+        opacity: 0;
+      }
+    }
+
+    h1 {
+      font-size: 3em;
+      color: #fff;
+      text-shadow: 0 0 10px rgba(255,255,255,0.6);
+      animation: glow 2s ease-in-out infinite alternate;
+    }
+
+    @keyframes glow {
+      from { text-shadow: 0 0 10px #fff, 0 0 20px #ff99ac, 0 0 30px #ff7f94; }
+      to { text-shadow: 0 0 20px #fff, 0 0 30px #ff4b5c, 0 0 50px #ff1c47; }
+    }
+
+    h2 {
+      color: #fff8f0;
+      font-weight: 400;
+      margin-bottom: 20px;
+      opacity: 0;
+      animation: fadeIn 2s ease forwards 0.5s;
+    }
+
+    button {
+      background-color: #ff4b5c;
+      color: white;
+      border: none;
+      padding: 12px 25px;
+      border-radius: 25px;
+      font-size: 1em;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+      transition: all 0.3s ease;
+      opacity: 0;
+      animation: fadeIn 2s ease forwards 1s;
+    }
+
+    button:hover {
+      background-color: #e84350;
+      transform: scale(1.05);
+    }
+
+    #messageBox {
+      display: none;
+      background-color: rgba(255, 255, 255, 0.95);
+      color: #333;
+      padding: 25px;
+      margin-top: 30px;
+      border-radius: 15px;
+      max-width: 350px;
+      max-height: 60vh;           /* ✅ limits height */
+      overflow-y: auto;           /* ✅ enables scrolling inside box */
+      box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+      font-size: 1.05em;
+      animation: fadeIn 1s ease;
+      line-height: 1.6;
+      scrollbar-width: thin;
+      scrollbar-color: #ff4b5c #ffd9df; /* cute scrollbar colors */
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Happy Birthday Angel 🎉</h1>
+  <h2>Wishing you the happiest birthday 💖</h2>
+  <button onclick="showMessage()">Click Me 🎁</button>
+
+  <div id="messageBox">
+    To my dearest best friend, <br><br>
+    Wishing you once again the happiest birthday on your special day! 🎂  
+    I pray to God for your good health, happiness, and all the success your heart desires.  
+    <br><br>
+    Since the day we met, you’ve been such a wonderful person — a friend who’s always close to my heart.  
+    I know distance keeps me from giving you a real gift right now, but I hope this little message still makes you smile.  
+    Someday, I’ll make sure to meet you and give you the best gift I can. 💝  
+    <br><br>
+    Keep chasing your dreams with full confidence and trust in yourself — because I truly believe you’ll achieve everything you want, no matter what stands in your way.  
+    <br><br>
+    Sorry for the small gift 😅, but I hope you’ll like it anyway.  
+    <br><br>
+    Happy Birthday once again, <b><i>Mafia Wife</i></b> 🎉💖  
+    <br><br>
+    — <b>From Rupesh</b>
+  </div>
+
+  <script>
+    function showMessage() {
+      document.getElementById("messageBox").style.display = "block";
+    }
+
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.classList.add("heart");
+      heart.textContent = "❤";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animationDuration = Math.random() * 3 + 4 + "s";
+      document.body.appendChild(heart);
+
+      setTimeout(() => heart.remove(), 7000);
+    }
+
+    setInterval(createHeart, 600);
+  </script>
+
+</body>
+</html>
